@@ -57,8 +57,8 @@ def workload_spec(key_type: str, key_len, shared_prefix) -> tuple[str, str, str]
     """Return (facet_filename, heatmap_filename, title_suffix)."""
     if key_type == "f32":
         return (
-            "combined_facet_grid.png",
-            "benchmark_heatmap.png",
+            "f32_facet_grid.png",
+            "f32_heatmap.png",
             "f32 Keys",
         )
     kl = int(key_len)
