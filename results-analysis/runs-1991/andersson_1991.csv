@@ -1,0 +1,37 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_us
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Standard,180
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Sentinel,169
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Two-Way,122
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Standard,202
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Sentinel,185
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Two-Way,117
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Standard,136
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Sentinel,130
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Two-Way,98
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Standard,158
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Sentinel,146
+1991-10-01T00:00:00Z,Sun 3/180,m68k,SunOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Two-Way,93
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Standard,4646
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Sentinel,4826
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Two-Way,2886
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Standard,5125
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Sentinel,5442
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Two-Way,2882
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Standard,3504
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Sentinel,3666
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Two-Way,2307
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Standard,3962
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Sentinel,4263
+1991-10-01T00:00:00Z,VAX-11/780,vax,VMS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Two-Way,2312
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Standard,518
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Sentinel,510
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Successful,Two-Way,364
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Standard,572
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Sentinel,577
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,random,Unsuccessful,Two-Way,365
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Standard,400
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Sentinel,397
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Successful,Two-Way,295
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Standard,454
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Sentinel,464
+1991-10-01T00:00:00Z,IBM PS/2 55X,x86,DOS,1,,,,andersson1991,andersson1991,,,5000,100000,5,balanced,Unsuccessful,Two-Way,295
