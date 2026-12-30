@@ -67,6 +67,19 @@ pub fn BinaryTreeStd(comptime T: type) type {
             return false;
         }
 
+        pub fn member_re(x: T, t: Tree) bool {
+            if (t) |node| {
+                if (lessThan(x, node.value)) {
+                    return member_re(x, node.left);
+                } else if (greaterThan(x, node.value)) {
+                    return member_re(x, node.right);
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         /// Andersson's two-way search (iterative)
         pub fn member2(x: T, t: Tree) bool {
             var node = t;
