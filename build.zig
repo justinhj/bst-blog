@@ -113,6 +113,36 @@ pub fn build(b: *std.Build) void {
     // command itself, like this: `zig build run -- arg1 arg2 etc`
     run_cmd.addPassthruArgs();
 
+    // Optional zmida-based benchmark executable (Linux perf), gated behind -Dzmida=true
+    // so normal `zig build`, `zig build run`, and `zig build test` never fetch zmida.
+    const enable_zmida = b.option(bool, "zmida", "Enable optional zmida benchmark target (fetches jnordwick/zmida)") orelse false;
+    const bench_step = b.step("bench", "Run zmida BST benchmarks (requires -Dzmida=true)");
+    if (enable_zmida) {
+        if (b.lazyDependency("zmida", .{ .target = target, .optimize = optimize })) |zmida| {
+            const bench_exe = b.addExecutable(.{
+                .name = "bst-bench",
+                .root_module = b.createModule(.{
+                    .root_source_file = b.path("src/zmida_bench.zig"),
+                    .target = target,
+                    .optimize = optimize,
+                    .imports = &.{
+                        .{ .name = "zigtree", .module = mod },
+                        .{ .name = "zmida", .module = zmida.module("zmida") },
+                    },
+                }),
+            });
+            b.installArtifact(bench_exe);
+
+            const bench_cmd = b.addRunArtifact(bench_exe);
+            bench_cmd.step.dependOn(b.getInstallStep());
+            bench_cmd.addPassthruArgs();
+            bench_step.dependOn(&bench_cmd.step);
+        }
+    } else {
+        const fail_step = b.addFail("Pass -Dzmida=true to enable the optional zmida benchmark (e.g. `zig build -Dzmida=true -Doptimize=ReleaseFast bench`)");
+        bench_step.dependOn(&fail_step.step);
+    }
+
     // Creates an executable that will run `test` blocks from the provided module.
     // Here `mod` needs to define a target, which is why earlier we made sure to
     // set the releative field.

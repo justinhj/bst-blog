@@ -77,6 +77,39 @@ BALANCED=1 SUCCESSFUL_SEARCH=100 METHOD=twoway NUM_ELEMENTS=5000 NUM_ITERATIONS=
 
 ---
 
+## Optional zmida Benchmarks (Linux)
+
+Zmida is a microbenchmarking harness library written in Zig (by jnordwick), designed for running low-level performance studies.
+
+The `zmida` benchmark (`zig-out/bin/bst-bench`) uses the optional [`zmida`](https://github.com/jnordwick/zmida) dependency and is gated behind `-Dzmida=true`. `zmida` is declared as a lazy dependency in `build.zig.zon`, so normal builds and tests never fetch it or create `zig-pkg/`.
+
+```bash
+# Ensure permissions to run the test (lasts until reboot)
+
+sudo sysctl -w kernel.perf_event_paranoid=1
+
+# Build release binary and run the standard unit tests (5/5)
+zig build -Doptimize=ReleaseFast
+zig build test --summary all
+
+# Without -Dzmida=true this fails cleanly with the -Dzmida=true usage message
+zig build bench
+
+# Enable zmida: lazily fetches zmida and builds both binaries
+zig build -Dzmida=true -Doptimize=ReleaseFast
+
+# Run the zmida benchmark
+zig build -Dzmida=true -Doptimize=ReleaseFast bench
+```
+
+Expected behavior:
+
+- `zig build -Doptimize=ReleaseFast` and `zig build test --summary all` pass (5/5) with a clean workspace and do not create `zig-pkg/` or fetch `zmida`.
+- `zig build bench` without `-Dzmida=true` fails cleanly with the `-Dzmida=true` usage message.
+- `zig build -Dzmida=true -Doptimize=ReleaseFast` lazily fetches `zmida` and builds both `zig-out/bin/zigtree` and `zig-out/bin/bst-bench`; `zig build test` continues to pass afterward.
+
+---
+
 ## Statistical Benchmarking (`run_benchmarks.py`)
 
 [`run_benchmarks.py`](file:///Users/justinhj/projects/bst-blog/run_benchmarks.py) runs multiple iterations across a 4-scenario matrix ($N=5,000$ elements, $M=100,000$ lookups) and aggregates mean timings and standard deviations:
